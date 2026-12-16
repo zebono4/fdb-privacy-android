@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+build/
+app/build/
+.gradle/
+.pytest_cache/
+test-output.txt
+dist/
+*.egg-info/
+update.txt
+message.txt
