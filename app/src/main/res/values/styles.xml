@@ -1,0 +1,10 @@
+<resources>
+    <style name="Theme.FdbPrivacy" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:colorAccent">@color/fdb_teal</item>
+        <item name="android:navigationBarColor">@color/fdb_background</item>
+        <item name="android:statusBarColor">@color/fdb_background</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowActionModeOverlay">true</item>
+    </style>
+</resources>
