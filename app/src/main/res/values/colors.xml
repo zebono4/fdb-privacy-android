@@ -1,0 +1,12 @@
+<resources>
+    <color name="fdb_background">#F5F7F6</color>
+    <color name="fdb_surface">#FFFFFF</color>
+    <color name="fdb_ink">#15252B</color>
+    <color name="fdb_muted">#65747A</color>
+    <color name="fdb_teal">#0B6B61</color>
+    <color name="fdb_teal_dark">#084B45</color>
+    <color name="fdb_teal_tint">#DDF3EE</color>
+    <color name="fdb_orange">#D76B34</color>
+    <color name="fdb_orange_tint">#FFF0E7</color>
+    <color name="fdb_line">#D9E2DF</color>
+</resources>

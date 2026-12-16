@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+    id 'com.chaquo.python'
+}
+
+android {
+    namespace 'com.fckdatabrokers.android'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.fckdatabrokers.android'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0'
+
+        ndk {
+            abiFilters 'arm64-v8a', 'x86_64'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+}
+
+chaquopy {
+    defaultConfig {
+        version = '3.12'
+        // The upstream project intentionally uses only Python's standard library.
+        // Chaquopy's default Python is sufficient; set version/buildPython here if
+        // your Android Studio machine uses a different Python installation.
+    }
+}
