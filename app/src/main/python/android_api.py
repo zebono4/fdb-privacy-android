@@ -248,8 +248,21 @@ def handle(action, raw='{}'):
             if action == 'auto_run':
                 _require_profile(state)
                 limit = max(1, min(int(data.get('limit', 20)), 100))
-                result = tracker.routine(state, limit, False, bool(data.get('read', False)))
-                result['sent'] = tracker.send_all(state, limit, str(data.get('password') or '')) if data.get('send', True) else []
+                password = str(data.get('password') or '')
+                result = {'notes': []}
+                if data.get('read', False):
+                    missing = []
+                    found = inbound.inbox(state, password=password, missing=missing)
+                    result['notes'].append(str(len(found)) + ' new replies read from your mailbox.')
+                    if missing:
+                        result['notes'].append(inbound.MISSING_FOLDERS + ', '.join(missing))
+                routine = tracker.routine(state, limit, False, False)
+                for key, value in routine.items():
+                    if key == 'notes':
+                        result['notes'].extend(value)
+                    else:
+                        result[key] = value
+                result['sent'] = tracker.send_all(state, limit, password) if data.get('send', True) else []
                 response = _save(state)
                 response['routine'] = result
                 return json.dumps(response, ensure_ascii=False)
