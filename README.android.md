@@ -26,6 +26,10 @@ The first build downloads the Android Gradle and Chaquopy plugins. The APK inclu
 - Run a safe routine which refreshes the list, drafts the next batch and prepares reminders without sending anything.
 - Optionally configure encrypted SMTP/IMAP. The UI does not save a mail password; manual mail-app handoff remains the default.
 
+## Optional automatic sending
+
+Open More -> Automatic sending to opt in. Enter an SMTP app password, choose a run interval and a per-run limit, then enable it. The password is encrypted with Android Keystore. Android runs the job only when network access is available; each run refreshes the list, prepares safe email drafts and sends queued email letters. It does not submit web forms, solve CAPTCHAs, click broker links or send identity documents. Disable the option to cancel the schedule and erase the saved password.
+
 The app intentionally keeps CAPTCHA, identity documents, link-clicking and final send/submission decisions in the user's hands. It is not legal advice.
 
 ## Upstream source
